@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consensus Engine | Multi-Agent Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.sh/@google/genai@^1.35.0",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react-markdown": "https://esm.sh/react-markdown@^9.0.1",
+    "remark-gfm": "https://esm.sh/remark-gfm@^4.0.0"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg-main: #F5F5F7;
+    --bg-surface: #FFFFFF;
+    --bg-sidebar: #FFFFFF;
+    --text-primary: #1D1D1F;
+    --text-secondary: #86868B;
+    --accent: #007AFF;
+    --border: rgba(0, 0, 0, 0.08);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.08);
+  }
+
+  .dark {
+    --bg-main: #000000;
+    --bg-surface: #1C1C1E;
+    --bg-sidebar: #161617;
+    --text-primary: #F5F5F7;
+    --text-secondary: #A1A1A6;
+    --accent: #0A84FF;
+    --border: rgba(255, 255, 255, 0.1);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.6);
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Smooth Theme Transitions */
+  * {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.1s ease;
+  }
+
+  /* Typora-inspired Markdown Rendering with Theme Adaptation */
+  .typora-prose {
+    font-size: 16px;
+    line-height: 1.75;
+  }
+  
+  .typora-prose h1, .typora-prose h2, .typora-prose h3 {
+    font-weight: 800;
+    margin-top: 2em;
+    margin-bottom: 0.8em;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+  }
+  
+  .typora-prose h1 { font-size: 2em; border-bottom: 1px solid var(--border); padding-bottom: 0.3em; }
+  .typora-prose h2 { font-size: 1.5em; border-bottom: 1px solid var(--border); padding-bottom: 0.3em; }
+
+  .typora-prose p { margin-bottom: 1.25em; color: var(--text-primary); opacity: 0.9; }
+  
+  .typora-prose blockquote {
+    border-left: 4px solid var(--accent);
+    padding: 1em 1.5em;
+    background: rgba(0, 122, 255, 0.05);
+    margin: 1.5em 0;
+    border-radius: 4px 12px 12px 4px;
+    font-style: italic;
+  }
+
+  .dark .typora-prose blockquote {
+    background: rgba(10, 132, 255, 0.1);
+  }
+
+  .typora-prose code {
+    background: rgba(120, 120, 120, 0.1);
+    padding: 0.2em 0.4em;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85em;
+    color: var(--accent);
+  }
+
+  .typora-prose pre {
+    background: #111;
+    color: #eee;
+    padding: 1.5rem;
+    border-radius: 16px;
+    overflow: auto;
+    margin: 2em 0;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .typora-prose table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2em 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  
+  .typora-prose th { background: rgba(0,0,0,0.02); font-weight: 700; padding: 12px; border: 1px solid var(--border); }
+  .dark .typora-prose th { background: rgba(255,255,255,0.05); }
+  .typora-prose td { padding: 12px; border: 1px solid var(--border); }
+
+  /* Selection colors */
+  ::selection { background-color: rgba(0, 122, 255, 0.2); }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-thumb { background: var(--text-secondary); border-radius: 10px; opacity: 0.5; }
+  ::-webkit-scrollbar-track { background: transparent; }
+
+  /* Glass Effects */
+  .glass {
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    background-color: rgba(255, 255, 255, 0.7);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  }
+  .dark .glass {
+    background-color: rgba(28, 28, 30, 0.8);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+</style>
+</head>
+<body class="selection:bg-blue-100 dark:selection:bg-blue-900">
+    <div id="root"></div>
+</body>
+</html>
