@@ -1,20 +1,73 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
 
-# Run and deploy your AI Studio app
+# 🧠 Consensus Engine: Multi-Agent Intelligence v5.2
 
-This contains everything you need to run your app locally.
+> **“真理并非产生于单一的逻辑，而是在多元思想的激烈碰撞与对冲中显影。”**
 
-View your app in AI Studio: https://ai.studio/apps/drive/1-v8YUXNasOVbMdMRZyC2klSCRnn1nLuO
+Consensus Engine 是一个基于 Google Gemini 系列大模型构建的深度思辨与共识协作平台。它允许用户输入复杂的命题或决策，并召唤一组拥有特定“人格”与“专业视角”的 AI 智能体，通过多轮结构化辩论、逻辑博弈和深度对冲，最终由首席协调官生成一份涵盖多维视角、风险评估与前瞻建议的**综合共识报告**。
 
-## Run Locally
+---
 
-**Prerequisites:**  Node.js
+## ✨ 核心特性
 
+### 1. 专业智能体席位 (Specialized Agents)
+系统中内置了四个性格迥异的核心智能体，模拟人类智库的高效协作：
+- **奥利安博士 (怀疑论者)**：挑战假设，挖掘潜在漏洞与风险。
+- **艾莉亚 (愿景家)**：探索长期可能性、技术突破与宏大叙事。
+- **马库斯 (务实主义者)**：关注落地执行、资源分配与成本效益。
+- **索菲亚 (伦理学家)**：审视道德困境、社会公平与文明底线。
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+### 2. 多样化协议模式 (Protocol Library)
+提供超过 15 种预设辩论协议，适配不同深度的决策场景：
+- **牛津式辩论 (Oxford)**：高压的正反方对抗。
+- **恶魔代言人 (Devil's Advocate)**：打破群体思维，强制质疑多数意见。
+- **苏格拉底质询 (Socratic)**：通过连环追问剥离虚假假设。
+- **爵士即兴 (Jazz)**：打破回合制，允许灵感实时闪现与纠缠。
+
+### 3. 沉浸式 UI/UX 设计
+- **禅定模式 (Zen Mode)**：一键隐藏所有侧边栏与导航栏，让注意力完全回归文字与逻辑。
+- **思维链路可视化 (Reasoning Trace)**：实时展示 AI 的思考过程（Thinking Budget），透明化决策逻辑。
+- **Bento 风格手册**：精美的协议百科全书，提供每种模式的深度解析与推荐理由。
+
+### 4. 动态共识生成
+在辩论结束时，由 `gemini-3-pro-preview` 模型扮演的“首席协调官”会接管上下文，提取关键碰撞点，并撰写长达 1500 字的结构化总结报告。
+
+---
+
+## 🛠 技术架构
+
+- **核心引擎**: Google Gemini API (`gemini-3-pro-preview`, `gemini-3-flash-preview`)
+- **前端框架**: React 19 + TypeScript
+- **样式方案**: Tailwind CSS (Apple 极简主义设计语言)
+- **文档渲染**: React-Markdown + Remark-GFM (Typora 级排版审美)
+- **状态管理**: React Hooks (Ref/State/Effect) + LocalStorage 持久化
+
+---
+
+## 📖 操作指南
+
+1. **设定议题**: 在启动界面输入您正在面临的决策难题（如：“人类是否应该在 2050 年前实现火星移民？”）。
+2. **配置席位**: 根据议题性质，勾选参与讨论的专家（怀疑论者通常是必选的）。
+3. **选择协议**: 点击“协议百科”，根据需求选择合适的碰撞模式（如：寻求创意选“爵士即兴”，风险评估选“恶魔代言人”）。
+4. **实时审议**: 启动协议。您可以收起控制栏，像观看现场直播一样观察专家们的思维交锋。
+5. **用户介入**: 在讨论间隙，您可以随时输入您的观点，所有 AI 专家将立即调整上下文，对您的反馈进行重新评估。
+6. **查阅报告**: 讨论结束后，自动生成的 Markdown 报告将永久保存在左侧的“记录集”中。
+
+---
+
+## ⚠️ 安全与伦理
+
+本系统旨在辅助决策而非替代决策。所有 AI 生成的内容均基于特定的人格设定进行逻辑推演。在使用“疯狂实验室”或“阴谋论模式”等极端协议时，请保持批判性思维。
+
+---
+
+## 🚀 开发者说明
+
+项目采用了极简的单层目录结构：
+- `App.tsx`: 应用主逻辑与状态机。
+- `services/gemini.ts`: 核心 API 适配层。
+- `constants.ts`: 专家人格与协议模式的元数据中心。
+- `components/`: 模块化的 UI 组件。
+
+---
+
+© 2025 **Consensus Engine Team**. 赋能深度思考，构建数字共识。
